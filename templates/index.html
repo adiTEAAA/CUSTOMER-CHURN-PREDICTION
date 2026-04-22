@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Churn Buster | Vanguard Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation Rail -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-name">Churn Buster</div>
+            <div class="brand-tagline">Vanguard Intelligence</div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>Command</span>
+            </a>
+            <a href="#prediction" class="nav-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                <span>Risk Engine</span>
+            </a>
+            <a href="#analytics" class="nav-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                <span>Insights</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+        <header class="dashboard-header fade-up">
+            <div class="status-indicator">
+                <div class="pulse-dot"></div>
+                System Active
+            </div>
+            <h1>Intelligence Suite</h1>
+            <p>Advanced predictive metrics for enterprise-level customer retention.</p>
+        </header>
+
+        <!-- Executive Metrics -->
+        <section class="stats-grid fade-up" style="animation-delay: 0.1s">
+            <div class="stat-card">
+                <span class="stat-label">Total Observations</span>
+                <div class="stat-value" id="stat-total-obs">--</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Market Churn Rate</span>
+                <div class="stat-value" id="stat-churn-rate">--%</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Average Lifecycle</span>
+                <div class="stat-value" id="stat-avg-tenure">-- mo</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Unit Revenue</span>
+                <div class="stat-value" id="stat-avg-rev">$--</div>
+            </div>
+        </section>
+
+        <div class="content-grid">
+            <!-- Prediction Workspace -->
+            <section id="prediction" class="vanguard-panel fade-up" style="animation-delay: 0.2s">
+                <div class="panel-header">
+                    <h2>Risk Predictor</h2>
+                    <span>Analyze individual customer parameters.</span>
+                </div>
+
+                <div style="position: relative;">
+                    <form id="churn-form">
+                        <div class="input-group">
+                            <label>Tenure Lifecycle (Months)</label>
+                            <input type="number" name="tenure" value="12" min="0" max="72">
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                            <div class="input-group">
+                                <label>Monthly Charges</label>
+                                <input type="number" name="MonthlyCharges" value="65" step="0.01">
+                            </div>
+                            <div class="input-group">
+                                <label>Total Value</label>
+                                <input type="number" name="TotalCharges" value="780" step="0.01">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Contract Type</label>
+                            <select name="Contract">
+                                <option value="Month-to-month">Month-to-month</option>
+                                <option value="One year">One year</option>
+                                <option value="Two year">Two year</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Service Backbone</label>
+                            <select name="InternetService">
+                                <option value="Fiber optic">Fiber optic</option>
+                                <option value="DSL">DSL</option>
+                                <option value="No">Legacy / None</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-vanguard">Generate Analysis</button>
+                    </form>
+
+                    <!-- Risk Analysis Output -->
+                    <div id="result-overlay">
+                        <div>
+                            <div class="risk-hex" id="risk-circle-border">
+                                <div class="risk-percent" id="risk-percent">--%</div>
+                                <div class="risk-label" id="risk-label">Analyzing</div>
+                            </div>
+                            <button onclick="closeResult()" class="btn-vanguard" style="background: transparent; color: #fff; border: 1px solid var(--border-vanguard); margin-top: 0;">
+                                Dismiss
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Intelligence Visuals -->
+            <section id="analytics" class="charts-container fade-up" style="animation-delay: 0.3s">
+                <div class="chart-card">
+                    <h3>Retention by Plan Type</h3>
+                    <canvas id="contractChart"></canvas>
+                </div>
+                
+                <div class="chart-card">
+                    <h3>Lifecycle Variance</h3>
+                    <canvas id="tenureChart"></canvas>
+                </div>
+
+                <div class="chart-card full">
+                    <h3>Predictive Weight Distribution</h3>
+                    <canvas id="importanceChart"></canvas>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
